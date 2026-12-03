@@ -126,7 +126,7 @@ class HistoriqueActivite(models.Model):
     def __str__(self):
           return f"{self.action} ({self.date_action:%d/%m/%Y %H:%M})"
      
-    class Inventaire(models.Model):
+class Inventaire(models.Model):
           class Statut(models.TextChoices):
                EN_COURS = "en_cours" , "En cours"
                TERMINE = "termine" , "Terminé"
@@ -139,13 +139,13 @@ class HistoriqueActivite(models.Model):
           def __str__(self):
                return f"Inventaire du {self.date_inventaire}"
 
-    class LigneInventaire(models.Model):
-       quantite_theorique = models.PositiveIntegerField()
-       quantite_physique = models.PositiveIntegerField()
-    inventaire = models.ForeignKey(Inventaire, on_delete=models.CASCADE, related_name="lignes")
-    produit = models.ForeignKey(Produit, on_delete=models.PROTECT, related_name="lignes_inventaire")
+class LigneInventaire(models.Model):
+     quantite_theorique = models.PositiveIntegerField()
+     quantite_physique = models.PositiveIntegerField()
+     inventaire = models.ForeignKey(Inventaire, on_delete=models.CASCADE, related_name="lignes")
+     produit = models.ForeignKey(Produit, on_delete=models.PROTECT, related_name="lignes_inventaire")
 
-    class Meta: 
+     class Meta: 
           constraints = [models.UniqueConstraint(fields=["inventaire", "produit"], name="un_produit_par_inventaire",
         )
         ]
