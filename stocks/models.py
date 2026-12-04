@@ -15,7 +15,7 @@ class Entreprise(models.Model):
     )
 
     def __str__(self):
-        return super().nom
+        return self.nom
 
 class Utilisateur(AbstractUser):
         """
@@ -40,7 +40,7 @@ class Utilisateur(AbstractUser):
         statut = models.CharField(max_length=10, choices=Statut.choices, default=Statut.ACTIF
         )
         #NULL uniquement pour l'administrateur général
-        Entreprise = models.ForeignKey(Entreprise, on_delete=models.PROTECT, null=True, blank=True, related_name="utilisateur",
+        entreprise = models.ForeignKey(Entreprise, on_delete=models.PROTECT, null=True, blank=True, related_name="utilisateur",
         )
 
         def __str__(self):
@@ -124,7 +124,7 @@ class HistoriqueActivite(models.Model):
           ordering = ["-date_action"]
 
     def __str__(self):
-          return f"{self.action} ({self.date_action:%d/%m/%Y %H:%M})"
+          return self.action 
      
 class Inventaire(models.Model):
           class Statut(models.TextChoices):
@@ -150,12 +150,12 @@ class LigneInventaire(models.Model):
         )
         ]
 
-@property
-def ecart(self):
-     return self.quantite_physique - self.quantite_theorique
+     @property
+     def ecart(self):
+          return self.quantite_physique - self.quantite_theorique
 
-def __str__(self):
-     return f"{self.produit} : écart {self.ecart}"
+     def __str__(self):
+          return f"{self.produit} : écart {self.ecart}"
     
 
 
